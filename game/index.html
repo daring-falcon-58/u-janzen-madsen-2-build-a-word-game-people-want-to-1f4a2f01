@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Cascade — swap letters, spell words, clear the board</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-word">WORD</span>
+      <span class="brand-word brand-word-2">CASCADE</span>
+      <span class="tagline">Swap letters. Spell words. Clear the board.</span>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-cell"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-cell"><span class="hud-label">TARGET</span><span class="hud-value" id="hud-target">800</span></div>
+      <div class="hud-cell"><span class="hud-label">TIME</span><span class="hud-value" id="hud-time">2:00</span></div>
+      <div class="hud-cell"><span class="hud-label">LEVEL</span><span class="hud-value" id="hud-level">1</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- Start screen: the rules, the controls, and the twist, all on screen. -->
+    <section id="screen-start" class="screen">
+      <h1>WORD CASCADE</h1>
+      <p class="lede">Letters rain down. You swap them. Words pay.</p>
+      <div class="howto">
+        <div class="howto-row"><span class="howto-num">1</span><p><strong>Swap two neighbouring letters</strong> — click one tile, then a tile next to it (or use arrow keys + Enter).</p></div>
+        <div class="howto-row"><span class="howto-num">2</span><p><strong>Spell a word of 3 or more letters</strong> across or down. The word lights up, vanishes, and the letters above tumble down.</p></div>
+        <div class="howto-row"><span class="howto-num">3</span><p><strong>Chain the falls.</strong> New words that form as letters land score double, then triple. Longer words pay far more than short ones.</p></div>
+        <div class="howto-row"><span class="howto-num">4</span><p><strong>Beat the target before the clock runs out.</strong> 120 seconds a round. Stuck? Hint finds a word (costs 15). Shuffle re-deals the board (2 per round).</p></div>
+      </div>
+      <p class="twist">The twist: <strong>words are the match</strong>. There is no colour to match — the board only clears when you spell something real.</p>
+      <div class="sample">
+        <div class="sample-board" aria-hidden="true">
+          <span class="tile">T</span><span class="tile">R</span><span class="tile">E</span><span class="tile">E</span><span class="tile">S</span><span class="tile">A</span>
+          <span class="tile">S</span><span class="tile word">P</span><span class="tile word">L</span><span class="tile word">A</span><span class="tile word">Y</span><span class="tile">E</span>
+          <span class="tile">U</span><span class="tile">N</span><span class="tile">D</span><span class="tile">E</span><span class="tile">R</span><span class="tile">S</span>
+        </div>
+        <p class="sample-cap">A board mid-cascade — <strong>PLAY</strong> lights up, vanishes, and the letters above tumble down.</p>
+      </div>
+      <button id="btn-start" class="big-btn">▶&nbsp; START ROUND</button>
+      <p class="fine">Keyboard: arrows move the cursor · Enter selects · arrows again swap · H hint · S shuffle · R restart</p>
+    </section>
+
+    <!-- Play screen: board left, side panel right. -->
+    <section id="screen-play" class="screen" hidden>
+      <div id="play-wrap">
+        <div id="board-col">
+          <div id="board" role="grid" aria-label="Letter board"></div>
+          <div id="feedback" aria-live="polite"></div>
+        </div>
+        <aside id="side">
+          <div class="panel">
+            <h2>Words found</h2>
+            <ol id="words-found"></ol>
+            <p id="words-empty">No words yet — swap two letters to spell your first.</p>
+          </div>
+          <div class="panel">
+            <h2>Combo</h2>
+            <div id="combo-meter"><div id="combo-fill"></div><span id="combo-text">×1</span></div>
+            <p class="panel-note">Chains from falling letters raise the multiplier.</p>
+          </div>
+          <div class="panel actions">
+            <button id="btn-hint" class="small-btn">💡 Hint (−15)</button>
+            <button id="btn-shuffle" class="small-btn">🔀 Shuffle (2 left)</button>
+            <button id="btn-restart" class="small-btn">↻ Restart</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Round-end screen: score, best words, play again. -->
+    <section id="screen-end" class="screen" hidden>
+      <h1 id="end-title">TIME UP!</h1>
+      <p class="lede" id="end-sub">The letters settle. Here is how the round went.</p>
+      <div class="end-stats">
+        <div class="end-stat"><span class="end-label">FINAL SCORE</span><span class="end-value" id="end-score">0</span></div>
+        <div class="end-stat"><span class="end-label">TARGET</span><span class="end-value" id="end-target">300</span></div>
+        <div class="end-stat"><span class="end-label">WORDS SPELLED</span><span class="end-value" id="end-count">0</span></div>
+        <div class="end-stat"><span class="end-label">BEST WORD</span><span class="end-value" id="end-best">—</span></div>
+      </div>
+      <div class="panel end-words">
+        <h2>Your words</h2>
+        <p id="end-list"></p>
+      </div>
+      <button id="btn-again" class="big-btn">▶&nbsp; PLAY AGAIN</button>
+      <p class="fine">Tip: five-letter words pay more than three threes — hunt the long ones.</p>
+    </section>
+  </main>
+
+  <footer id="foot">Word Cascade — an original word game. No network, no account, no ads. Words are spelled, not matched by colour.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
